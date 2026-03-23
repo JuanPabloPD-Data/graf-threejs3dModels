@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Three.js Modelos - Visor</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            height: 100vh;
+            background: #111;
+            color: #fff;
+        }
+
+        /* MENÚ LATERAL */
+        .menu {
+            width: 250px;
+            background: #1e1e1e;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .menu h2 {
+            text-align: center;
+        }
+
+        .menu button {
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+            background: #333;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .menu button:hover {
+            background: #00d8ff;
+            color: #000;
+        }
+
+        /* VISOR */
+        .viewer {
+            flex: 1;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- MENÚ -->
+    <div class="menu">
+        <h2>🚀 Modelos</h2>
+
+        <button onclick="cargar('examples/webgl_loader_collada.html')">Collada</button>
+        <button onclick="cargar('examples/webgl_loader_collada_kinematics.html')">Collada Kinematics</button>
+        <button onclick="cargar('examples/webgl_loader_collada_skinning.html')">Collada Skinning</button>
+        <button onclick="cargar('examples/webgl_loader_fbx.html')">FBX</button>
+        <button onclick="cargar('examples/webgl_loader_gltf_avif.html')">GLTF AVIF</button>
+        <button onclick="cargar('examples/webgl_loader_gltf_compressed.html')">GLTF Comprimido</button>
+    </div>
+
+    <!-- VISOR -->
+    <div class="viewer">
+        <iframe id="visor" src=""></iframe>
+    </div>
+
+    <script>
+        function cargar(pagina) {
+            document.getElementById("visor").src = pagina;
+        }
+    </script>
+
+</body>
+</html>
